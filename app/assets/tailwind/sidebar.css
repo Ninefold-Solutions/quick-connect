@@ -1,10 +1,10 @@
 /* Sidebar and shell layout styles */
 .sidebar-content-shell {
-  @apply mx-auto w-full grow lg:flex xl:px-2 -ml-4;
+  @apply mx-auto w-full grow lg:flex xl:px-2 ml-0 lg:-ml-4;
 }
 
 .sidebar-shell {
-  @apply w-80 xl:flex min-h-screen;
+  @apply w-full lg:w-80 xl:flex lg:min-h-screen;
 }
 
 .sidebar-panel {

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_08_07_121000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_130000) do
   create_table "abouts", force: :cascade do |t|
     t.string "address", default: ""
     t.string "breif", default: ""
@@ -64,7 +64,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_07_121000) do
     t.string "twitter"
     t.datetime "updated_at", null: false
     t.string "website"
+    t.string "timezone"
+    t.integer "people_count"
     t.index ["account_id"], name: "index_batches_on_account_id"
+    t.check_constraint "people_count IS NULL OR people_count > 0", name: "batches_people_count_positive"
   end
 
   create_table "batches_collections", id: false, force: :cascade do |t|
@@ -266,11 +269,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_07_121000) do
 
   create_table "notes", force: :cascade do |t|
     t.text "body"
+    t.integer "batch_id"
     t.integer "contact_id"
     t.datetime "created_at", null: false
     t.string "title", default: ""
     t.datetime "updated_at", null: false
     t.integer "user_id"
+    t.index ["batch_id"], name: "index_notes_on_batch_id"
     t.index ["contact_id"], name: "index_notes_on_contact_id"
     t.index ["user_id"], name: "index_notes_on_user_id"
   end
@@ -406,6 +411,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_07_121000) do
   add_foreign_key "life_events", "groups"
   add_foreign_key "links", "contacts"
   add_foreign_key "links", "users"
+  add_foreign_key "notes", "batches"
   add_foreign_key "notes", "contacts"
   add_foreign_key "notes", "users"
   add_foreign_key "phone_calls", "contacts"

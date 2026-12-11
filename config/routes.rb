@@ -67,6 +67,7 @@ Rails.application.routes.draw do
     get 'contacts', to: 'batches#contacts', as: 'contacts'
     post '/add/:id', to: 'batches#add', as: 'addcontact'
     delete '/remove/:id', to: 'batches#remove', as: 'removecontact'
+    resources :notes, module: 'batch', except: %i[show new]
   end
   namespace :account do
     resources :relations, except: %i[new show]

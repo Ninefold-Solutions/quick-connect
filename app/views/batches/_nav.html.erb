@@ -1,9 +1,12 @@
-<nav id="toggleMobileMenu" class="hidden bg-gray-50 border-b border-gray-200 shadow-xs lg:block">
+<nav id="toggleMobileMenu" class="block bg-gray-50 border-b border-gray-200 shadow-xs">
   <div class="px-0 lg:px-6">
     <div class="flex items-center">
-      <ul class="flex flex-col mt-0 w-full text-sm font-medium lg:flex-row">
+      <ul class="flex flex-row mt-0 w-full overflow-x-auto text-sm font-medium">
         <li class="nav-tab-item">
-          <a href="" class="<%= "" ? "nav-tab-selected" : "nav-tab-unselected" %>"> Timeline </a>
+          <a href="<%= batch_path(@batch) %>" class="<%= current_page?(batch_path(@batch)) ? "nav-tab-selected" : "nav-tab-unselected" %>"> Timeline </a>
+        </li>
+        <li class="nav-tab-item">
+          <a href="<%= batch_notes_path(@batch) %>" class="<%= current_page?(batch_notes_path(@batch)) ? "nav-tab-selected" : "nav-tab-unselected" %>"> Notes </a>
         </li>
       </ul>
     </div>

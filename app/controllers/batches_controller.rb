@@ -20,7 +20,9 @@ class BatchesController < BaseController
     authorize :batch
     @batch = Batch.find(params[:id])
     @contacts = @batch.contacts.order(first_name: :asc)
-    @events = Event.where(eventable_id: @contacts.ids, eventable_type: 'Contact').order(created_at: :desc)
+    contact_events = Event.where(eventable_type: Contact.polymorphic_name, eventable_id: @contacts.select(:id))
+    batch_events = Event.where(eventable: @batch)
+    @events = contact_events.or(batch_events).order(created_at: :desc)
   end
 
   def new

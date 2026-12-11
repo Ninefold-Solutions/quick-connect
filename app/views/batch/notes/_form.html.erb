@@ -1,0 +1,10 @@
+<%= tailwind_form_with(model: note, id: dom_id(note), url: batch_notes_path(@batch)) do |form| %>
+  <div class="space-y-4">
+    <%= render "shared/form_messages", resource: note, message: local_assigns[:message] %>
+    <%= text_area_tag "note[body]", note.body, id: "note_body", placeholder: "Write a note...", aria: { label: "Write a note" }, class: "form-text-field h-24 mt-4 bg-white" %>
+
+    <div class="flex justify-end">
+      <%= form.submit "Add Note", class: "btn-primary" %>
+    </div>
+  </div>
+<% end %>
