@@ -1,0 +1,20 @@
+/* Badge and status indicator styles */
+.badge-warning-soft {
+  @apply bg-yellow-100 text-yellow-800 text-xs font-medium me-2 px-2 py-0.5 rounded-sm border border-yellow-300;
+}
+
+.badge-success-soft {
+  @apply bg-green-100 text-green-800 text-xs font-medium inline-flex items-center px-2 py-0.5 rounded-sm;
+}
+
+.badge-primary-soft {
+  @apply bg-primary-100 text-primary-800 text-xs font-medium inline-flex items-center px-2 py-0.5 rounded-sm;
+}
+
+.badge-dot-success {
+  @apply w-3 h-3 mr-2 bg-green-500 border-green-500 rounded-full;
+}
+
+.badge-dot-danger {
+  @apply w-3 h-3 mr-2 bg-red-500 border-red-500 rounded-full;
+}

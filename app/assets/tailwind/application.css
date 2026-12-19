@@ -8,6 +8,7 @@
 @import "./text.css";
 @import "./navigation.css";
 @import "./utilities.css";
+@import "./badges.css";
 
 @layer components {
   .icon-span {

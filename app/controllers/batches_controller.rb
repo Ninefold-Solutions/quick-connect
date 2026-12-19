@@ -1,5 +1,5 @@
 class BatchesController < BaseController
-  before_action :set_batch, only: %i[show edit update destroy]
+  before_action :set_batch, only: %i[show edit update destroy update_bucket]
 
   def index
     authorize :batch
@@ -19,6 +19,8 @@ class BatchesController < BaseController
   def show
     authorize :batch
     @batch = Batch.find(params[:id])
+    @bucket_names = Batch.bucket_names_for(current_user.account)
+
     @contacts = @batch.contacts.order(first_name: :asc)
     contact_events = Event.where(eventable_type: Contact.polymorphic_name, eventable_id: @contacts.select(:id))
     batch_events = Event.where(eventable: @batch)
@@ -94,10 +96,23 @@ class BatchesController < BaseController
     redirect_to batches_path, notice: 'Group was successfully destroyed.'
   end
 
+  def update_bucket
+    authorize @batch
+    batch = UpdateBucket.call(@batch, params[:bucket], current_user).result
+    @bucket_names = Batch.bucket_names_for(current_user.account)
+
+    respond_to do |format|
+      format.turbo_stream do
+        render turbo_stream: turbo_stream.replace(batch, partial: 'batches/bucket',
+                                                         locals: { batch: batch, bucket_names: @bucket_names })
+      end
+    end
+  end
+
   private
 
   def set_batch
-    @batch ||= Batch.find(params[:id])
+    @batch ||= Batch.find(params[:id] || params[:batch_id])
   end
 
   def batch_params

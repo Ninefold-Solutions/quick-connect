@@ -1,0 +1,56 @@
+<div id="<%= dom_id(batch) %>" data-controller="batch dropdown">
+  <% bucket_trigger_id = "bucket_edit_button_#{batch.id}" %>
+  <% bucket_menu_id = "bucket_menu_#{batch.id}" %>
+  <% bucket_tooltip_id = "tooltip-bucket-#{batch.id}" %>
+
+  <div class="flex items-center">
+    <dt class="heading-sm-strong">Bucket</dt>
+
+    <% if policy(batch).update_bucket? %>
+      <div class="relative ml-1">
+        <div
+          id="<%= bucket_trigger_id %>"
+          data-controller="tooltip"
+          data-tooltip-content="Edit Bucket"
+          data-action="click->dropdown#toggle"
+          class="cursor-pointer p-1 text-gray-500 rounded-xs hover:text-gray-900 hover:bg-gray-100"
+        >
+          <%= action_svg_icon("pencil-line") %>
+        </div>
+
+
+        <div
+          id="<%= bucket_menu_id %>"
+          data-dropdown-target="menu"
+          class="
+            absolute left-0 mt-1 z-20 hidden bg-white divide-y divide-gray-100 rounded-sm border border-gray-200
+            shadow-sm w-40
+          "
+        >
+          <ul class="p-1 text-sm text-gray-700" aria-labelledby="<%= bucket_trigger_id %>">
+            <% Batch.buckets.each do |k, v| %>
+              <li
+                class="cursor-pointer"
+                data-action="click->batch#update_bucket"
+                data-batch-bucket-param="<%= v %>"
+                data-batch-batch-param="<%= batch.id %>"
+              >
+                <div class="flex p-1 rounded-sm hover:bg-gray-100">
+                  <div class="ms-2 text-xs">
+                    <label class="cursor-pointer font-medium text-gray-900">
+                      <div><%= @bucket_names[k].humanize %></div>
+                    </label>
+                  </div>
+                </div>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <dd class="mb-4 sm:mb-5">
+    <span class="badge-primary-soft hover:underline cursor-pointer"><a href=""><%= @bucket_names[@batch.bucket].humanize %></a></span>
+  </dd>
+</div>

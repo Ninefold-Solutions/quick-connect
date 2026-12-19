@@ -38,4 +38,8 @@ class BatchPolicy < ApplicationPolicy
   def remove?
     true
   end
+
+  def update_bucket?
+    true
+  end
 end
