@@ -13,7 +13,7 @@ class DashboardController < BaseController
 
   def events
     authorize :dashboard, :index?
-    @events = Event.top_50_events
+    @events = Event.top_100_events
     fresh_when @events
   end
 
