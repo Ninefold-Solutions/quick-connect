@@ -26,10 +26,7 @@
               <% if event.eventable.nil? %>
                 which does not exist anymore.
               <% else %>
-                <a
-                  href="<%= contact_batches_path(event.eventable) %>"
-                  class="font-medium text-gray-900 hover:underline"
-                >
+                <a href="<%= contact_batches_path(event.eventable) %>" class="link-strong-underline">
                   <%= event.eventable.decorate.display_name %>
                 </a>
               <% end %>
@@ -38,12 +35,7 @@
                 which does not exist anymore.
               <% else %>
                 from group named
-                <a
-                  href="<%= batches_path(:batch_id => event.trackable_id) %>"
-                  class="font-medium text-gray-900 hover:underline"
-                >
-                  <%= event.trackable.decorate.display_name %>
-                </a>
+                <a href="<%= batches_path(:batch_id => event.trackable_id) %>" class="link-strong-underline"><%= event.trackable.decorate.display_name %></a>
               <% end %>
             </p>
           </div>

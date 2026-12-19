@@ -23,10 +23,7 @@
 
               <%= event.action_for_context %>
 
-              <a
-                href="<%= contact_timeline_index_path(event.trackable) %>"
-                class="font-medium text-gray-900 hover:underline"
-              >
+              <a href="<%= contact_timeline_index_path(event.trackable) %>" class="link-strong-underline">
                 <%= event.trackable.name.titleize %>
               </a>
             </p>
