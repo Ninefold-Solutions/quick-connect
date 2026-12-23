@@ -77,6 +77,8 @@ Rails.application.routes.draw do
     get '/export', to: 'export#index', as: 'export_contacts'
     get '/import', to: 'import_contacts#index', as: 'import_contacts'
     post '/import', to: 'import_contacts#import'
+    get '/import_batches', to: 'import_batches#index', as: 'import_batches'
+    post '/import_batches', to: 'import_batches#import'
     resources :users, except: %i[show new edit update destroy] do
       get '/deactivate', to: 'users#deactivate', as: 'deactivate'
       get '/activate', to: 'users#activate', as: 'activate'

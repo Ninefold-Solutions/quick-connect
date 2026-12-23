@@ -46,4 +46,43 @@ class Batch < ApplicationRecord
 
     BatchQuery.new(self.includes(includes), params).filter
   end
+
+  def self.sample
+    attributes = %w[Account City State Website Linkedin Size]
+
+    CSV.generate(headers: true) do |csv|
+      csv << attributes
+    end
+  end
+
+  def self.import(file, current_user)
+    batches = []
+    default_bucket = 'bucket_1'
+    existing_names = Batch.pluck(:name).filter_map { |existing_name| existing_name&.downcase }
+
+    CSV.foreach(file.path, headers: true) do |row|
+      name = row['Account']&.strip
+      next if name.blank?
+      next if existing_names.include?(name.downcase)
+
+      existing_names << name.downcase
+
+      batches << Batch.new(
+        account: current_user.account,
+        name: name,
+        website: row['Website']&.strip,
+        linkedin: row['Linkedin']&.strip,
+        city: row['City']&.strip,
+        state: row['State']&.strip,
+        people_count: row['Size']&.strip,
+        bucket: default_bucket
+      )
+    end
+
+    batches
+  end
+
+  def self.save_all(batches)
+    batches.count(&:save)
+  end
 end

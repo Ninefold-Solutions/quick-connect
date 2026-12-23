@@ -89,5 +89,14 @@
 
       <span class="truncate"> Import Contacts </span>
     </a>
+
+    <a
+      href="<%= account_import_batches_path %>"
+      class="<%= current_page?(account_import_batches_path) ? "selected" : "unselected" %>"
+    >
+      <%= ui_icon(:file_import, classes: "svg-icon") %>
+
+      <span class="truncate"> Import Batches </span>
+    </a>
   </nav>
 </aside>

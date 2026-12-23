@@ -1,0 +1,29 @@
+<div class="py-4 mt-12">
+  <h3 class="text-sm font-medium text-gray-700 text-center">Imported Batches</h3>
+</div>
+
+<% if batches.size > 0 %>
+  <ul role="list" class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <% batches.each do |batch| %>
+      <% if !batch.nil? %>
+        <li id="<%= dom_id(batch) %>" class="hover:bg-gray-50">
+          <div class="block w-full rounded-full border border-gray-300 p-3 text-sm font-medium text-gray-900">
+            <%= batch.name %>
+          </div>
+        </li>
+      <% end %>
+    <% end %>
+  </ul>
+<% else %>
+  <div class="w-full text-center sm:rounded-lg place-content-center">
+    <div class="px-4 py-5 sm:p-6">
+      <h3 class="text-lg font-medium leading-6 text-center text-gray-900">
+        No result found
+      </h3>
+
+      <div class="mt-2 text-sm text-center text-gray-500">
+        <p>We have not found any batches from the file uploaded. Please upload another file.</p>
+      </div>
+    </div>
+  </div>
+<% end %>

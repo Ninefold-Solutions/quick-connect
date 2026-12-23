@@ -31,6 +31,10 @@ class AccountPolicy < Struct.new(:user, :account)
     true
   end
 
+  def batches?
+    true
+  end
+
   def new?
     true
   end
