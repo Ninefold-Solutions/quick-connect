@@ -1,6 +1,6 @@
 require "application_system_test_case"
 
-class ImportTest < ApplicationSystemTestCase
+class ImportContactsTest < ApplicationSystemTestCase
   setup do
     @user = users(:regular)
     @account = @user.account

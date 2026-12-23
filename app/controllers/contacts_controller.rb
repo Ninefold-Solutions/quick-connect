@@ -40,36 +40,6 @@ class ContactsController < BaseController
     end
   end
 
-  def import
-    authorize :contact
-    @contacts = []
-    respond_to do |format|
-      if params[:contact]
-        @contacts = Contact.import(file_params[:filename], current_user)
-        if !params[:commit]
-          format.turbo_stream {
-            render turbo_stream: turbo_stream.update(:imported_contacts, partial: "account/import/contact", locals: { contacts: @contacts })
-          }
-        else
-          @import = Contact.save_all(@contacts)
-          if @import > 1
-            Event.create(user: current_user, action: "imported", action_for_context: "imported #{@import} contacts via csv")
-            format.html { redirect_to account_import_contacts_path, notice: "Imported #{@import} contacts" }
-          elsif @import == 1
-            Event.create(user: current_user, action: "imported", action_for_context: "imported #{@import} contact via csv")
-            format.html { redirect_to account_import_contacts_path, notice: "Imported #{@import} contact" }
-          else
-            format.html { redirect_to account_import_contacts_path, :alert => "There were no contacts imported from your file" }
-          end
-        end
-      else
-        format.turbo_stream {
-          render turbo_stream: turbo_stream.replace(:form, partial: "account/import/form", locals: { messages: "Please upload file" })
-        }
-      end
-    end
-  end
-
   def create
     authorize :contact
     @contact = CreateContact.call(contact_params, @user, params[:groups]).result
@@ -177,10 +147,6 @@ class ContactsController < BaseController
 
   def set_contact
     @contact ||= Contact.find(params[:id])
-  end
-
-  def file_params
-    params.require(:contact).permit(:filename)
   end
 
   def contact_params

@@ -30,9 +30,6 @@ Rails.application.routes.draw do
     resources :links, module: 'contact', except: %i[show new index], as: 'social'
     resources :labels, module: 'contact', controller: 'contact_labels', only: %i[create destroy]
 
-    collection do
-      post :import
-    end
     resources :gifts, module: 'contact', except: %i[show new]
     resources :batches, module: 'contact', path: 'groups', except: %i[show new update edit]
     resources :debts, module: 'contact', except: %i[show new]
@@ -78,7 +75,8 @@ Rails.application.routes.draw do
     resources :activities, except: %i[show new]
     resources :life_events, except: %i[show new]
     get '/export', to: 'export#index', as: 'export_contacts'
-    get '/import', to: 'import#index', as: 'import_contacts'
+    get '/import', to: 'import_contacts#index', as: 'import_contacts'
+    post '/import', to: 'import_contacts#import'
     resources :users, except: %i[show new edit update destroy] do
       get '/deactivate', to: 'users#deactivate', as: 'deactivate'
       get '/activate', to: 'users#activate', as: 'activate'

@@ -54,10 +54,6 @@ class ContactPolicy < ApplicationPolicy
     true
   end
 
-  def import?
-    true
-  end
-
   def touched?
     true
   end
