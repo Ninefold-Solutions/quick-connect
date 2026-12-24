@@ -35,7 +35,7 @@
                 which does not exist anymore.
               <% else %>
                 to group named
-                <a href="<%= batches_path(:batch_id => event.trackable_id, :contact_id => event.eventable.id) %>" class="link-strong-underline"><%= event.trackable.decorate.display_name %></a>
+                <a href="<%= batch_path(:id => event.trackable_id) %>" class="link-strong-underline"><%= event.trackable.decorate.display_name %></a>
               <% end %>
             </p>
           </div>
