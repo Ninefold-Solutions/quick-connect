@@ -33,13 +33,12 @@
       </select>
     </div>
 
-    <div data-controller="counter">
+    <div data-controller="group-select">
       <label for="contact_groups_menu" class="block text-sm font-medium text-gray-700"> Select Group </label>
 
       <div class="absolute inset-y-0 right-0 items-center flex-shrink-0 pr-2 sm:static sm:inset-auto sm:pr-0">
-        <!-- Profile dropdown -->
-        <div class="flex-auto space-x-2" data-target="counter.groups">
-          <div class="pb-2 space-y-2">
+        <div class="flex-auto space-x-2">
+          <div class="pb-2 space-y-2" data-group-select-target="selected">
             <% if !contact_batches.blank? %>
               <% contact_batches.decorate.each do |contact_batch| %>
                 <span class="items-center whitespace-nowrap px-2 py-1 rounded text-xs font-medium bg-gray-100 text-gray-800">
@@ -80,35 +79,37 @@
               aria-labelledby="listbox-label"
               aria-activedescendant="listbox-option-3"
             >
+              <li class="px-3 py-2">
+                <input
+                  type="search"
+                  class="form-text-field"
+                  placeholder="Search groups..."
+                  aria-label="Search groups"
+                  data-group-select-target="search"
+                  data-action="input->group-select#filter"
+                >
+              </li>
+
               <% if !batches.nil? %>
                 <% batches.decorate.each do |batch| %>
                   <li
                     class="text-gray-900 relative cursor-default select-none py-2 pl-3 pr-9"
-                    id="listbox-option-0"
+                    id="listbox-option-<%= batch.id %>"
                     role="option"
+                    data-group-select-target="option"
+                    data-name="<%= batch.name %>"
                   >
-                    <% if !contact_batches.blank? && contact_batches.any? { |u| u.id == batch.id } %>
-                      <input
-                        id="<%= batch.display_name %>"
-                        checked
-                        name="groups[]"
-                        type="checkbox"
-                        value="<%= batch.id %>"
-                        class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
-                        data-action="counter#change"
-                      >
-                    <% else %>
-                      <input
-                        id="<%= batch.display_name %>"
-                        name="groups[]"
-                        type="checkbox"
-                        value="<%= batch.id %>"
-                        class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
-                        data-action="counter#change"
-                      >
-                    <% end %>
-
-                    <%= batch.name %>
+                    <input
+                      id="group_<%= batch.id %>"
+                      <%= "checked" if !contact_batches.blank? && contact_batches.any? { |u| u.id == batch.id } %>
+                      name="groups[]"
+                      type="checkbox"
+                      value="<%= batch.id %>"
+                      data-name="<%= batch.name %>"
+                      class="focus:ring-indigo-500 h-4 w-4 text-indigo-600 border-gray-300 rounded"
+                      data-action="group-select#change"
+                    >
+                    <label for="group_<%= batch.id %>" class="ml-2 cursor-pointer"><%= batch.name %></label>
                   </li>
                 <% end %>
               <% end %>
