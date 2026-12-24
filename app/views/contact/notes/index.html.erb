@@ -14,7 +14,7 @@
               <div class="p-4">
                 <div class="flex flex-wrap">
                   <p class="mt-1 text-sm font-medium text-gray-900 truncate">
-                    <%= " Notes" %> (<%= @pagy.count.to_s %>)
+                    Notes (<%= @pagy.count.to_s %>)
                   </p>
                 </div>
 
@@ -29,21 +29,6 @@
             </div>
           </section>
         </div>
-
-        <!-- Right column -->
-        <% if policy([@contact, Note]).create? %>
-          <div class="grid grid-cols-1 gap-4 xl:border-l xl:border-gray-200">
-            <section aria-labelledby="add-participant-section">
-              <h2 class="sr-only" id="section-2-title">Add New Note</h2>
-
-              <div class="overflow-hidden bg-white">
-                <div class="px-4">
-                  <%= render partial: "form", locals: { note: @note } %>
-                </div>
-              </div>
-            </section>
-          </div>
-        <% end %>
       </div>
     </div>
   </main>

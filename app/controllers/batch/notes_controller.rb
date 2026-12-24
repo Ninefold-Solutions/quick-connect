@@ -5,7 +5,6 @@ class Batch::NotesController < BaseController
 
   def index
     authorize [@batch, Note]
-    @contacts = @batch.contacts.order(first_name: :asc)
     @note = Note.new
     @bucket_names = Batch.bucket_names_for(current_user.account)
 
