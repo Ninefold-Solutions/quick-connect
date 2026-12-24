@@ -1,0 +1,16 @@
+<%= turbo_frame_tag dom_id(group_label) do %>
+  <li class="flex py-4 border-b border-gray-200">
+    <div class="flex items-center w-full ml-3">
+      <div class="flex-shrink-0 px-1 py-1 rounded-full border-2 m2-2 border-<%= group_label.color %>-400 bg-<%= group_label.color %>-400"></div>
+
+      <p class="w-full ml-2 text-sm font-normal text-gray-900">
+        <%= group_label.name.upcase_first %>
+      </p>
+
+      <div class="flex justify-end space-x-2">
+        <%= edit_button(edit_account_group_label_path(group_label)) %>
+        <%= delete_button(account_group_label_path(group_label)) %>
+      </div>
+    </div>
+  </li>
+<% end %>

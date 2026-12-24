@@ -1,0 +1,15 @@
+<main class="pb-10 mx-auto max-w-7xl lg:py-12 lg:px-8 z-0">
+  <div class="lg:grid lg:grid-cols-12 lg:gap-x-5">
+    <%= render "shared/account_menu" %>
+
+    <main class="max-w-3xl pb-12 lg:col-span-6">
+      <div id="group_labels_form">
+        <%= render "form", group_label: @group_label %>
+      </div>
+
+      <div id="group_labels">
+        <%= render @group_labels %>
+      </div>
+    </main>
+  </div>
+</main>

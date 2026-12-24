@@ -16,6 +16,17 @@
     </a>
 
     <a
+      href="<%= account_group_labels_path %>"
+      class="<%= current_page?(account_group_labels_path) ? "selected" : "unselected" %>"
+    >
+      <%= ui_icon(:tag, classes: "svg-icon") %>
+
+      <span class="truncate"> Group Labels </span>
+    </a>
+
+
+
+    <a
       href="<%= account_group_buckets_path %>"
       class="<%= current_page?(account_group_buckets_path) ? "selected" : "unselected" %>"
     >

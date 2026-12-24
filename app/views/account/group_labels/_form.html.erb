@@ -1,0 +1,29 @@
+<%= tailwind_form_with(model: group_label, id: dom_id(group_label), url: account_group_labels_path) do |form| %>
+  <div class="space-y-4">
+    <%= render "shared/form_messages", resource: group_label, message: local_assigns[:message] %>
+    <%= render "shared/form_header", title: "Group Labels", subtitle: "You can define custom labels which can be applied on groups." %>
+    <%= form.text_field :name, "Add New Label", autocomplete: "off", class: "form-text-field" %>
+
+    <div class="flex">
+      <span class="text-sm">Appearance</span>
+
+      <% %w[gray red yellow green blue].each_with_index do |color, index| %>
+        <div class="flex items-center <%= index.zero? ? "ml-2" : "ml-4" %> text-sm">
+          <input
+            <%= "checked" if color == "gray" %>
+            type="radio"
+            name="group_label[color]"
+            value="<%= color %>"
+            class="w-4 h-4 text-<%= color %>-600 border-<%= color %>-400 cursor-pointer focus:ring-<%= color %>-500"
+          >
+
+          <span class="ml-1 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-<%= color %>-100 text-<%= color %>-800">
+            <%= color.capitalize %>
+          </span>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="flex justify-end pb-8"><%= form.submit "Save", class: "btn-primary" %></div>
+  </div>
+<% end %>

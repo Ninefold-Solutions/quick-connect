@@ -17,6 +17,7 @@ class Batch < ApplicationRecord
 
   has_many :batches_contacts
   has_and_belongs_to_many :contacts, touch: true
+  has_and_belongs_to_many :group_labels, touch: true
   has_many :notes, dependent: :destroy
   has_many :events, class_name: 'Event', foreign_key: 'trackable', dependent: :destroy
 

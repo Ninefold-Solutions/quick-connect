@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_11_130000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_24_164500) do
   create_table "abouts", force: :cascade do |t|
     t.string "address", default: ""
     t.string "breif", default: ""
@@ -83,6 +83,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_130000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["contact_id", "batch_id"], name: "index_batches_contacts_on_contact_id_and_batch_id", unique: true
+  end
+
+  create_table "batches_group_labels", id: false, force: :cascade do |t|
+    t.integer "batch_id", null: false
+    t.integer "group_label_id", null: false
   end
 
   create_table "collections", force: :cascade do |t|
@@ -229,6 +234,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_11_130000) do
     t.integer "user_id"
     t.index ["contact_id"], name: "index_gifts_on_contact_id"
     t.index ["user_id"], name: "index_gifts_on_user_id"
+  end
+
+  create_table "group_labels", force: :cascade do |t|
+    t.integer "account_id", null: false
+    t.string "name"
+    t.string "color", default: "gray", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_group_labels_on_account_id"
   end
 
   create_table "groups", force: :cascade do |t|
