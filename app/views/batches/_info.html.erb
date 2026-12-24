@@ -25,7 +25,7 @@
 
         <% unless batch.city.nil? %>
           <div class="meta-row">
-            <%= svg_icon("location-pin") %>
+            <%= svg_icon("city-pin") %>
 
             <p class="meta-text"><%= batch.city %></p>
           </div>
@@ -33,7 +33,7 @@
 
         <% unless batch.state.nil? %>
           <div class="meta-row">
-            <%= svg_icon("location-pin") %>
+            <%= svg_icon("state-pin") %>
 
             <p class="meta-text"><%= batch.state %></p>
           </div>
@@ -41,9 +41,25 @@
 
         <% unless batch.country.nil? %>
           <div class="meta-row">
-            <%= svg_icon("location-pin") %>
+            <%= svg_icon("country-pin") %>
 
             <p class="meta-text"><%= batch.country %></p>
+          </div>
+        <% end %>
+
+        <% if batch.timezone.present? %>
+          <div class="meta-row">
+            <%= ui_icon(:circle_info, classes: "w-4 h-4 text-gray-800") %>
+
+            <p class="meta-text"><%= batch.timezone %></p>
+          </div>
+        <% end %>
+
+        <% if batch.people_count.present? %>
+          <div class="meta-row">
+            <%= ui_icon(:circle_user, classes: "w-4 h-4 text-gray-800") %>
+
+            <p class="meta-text"><%= batch.people_count %> people</p>
           </div>
         <% end %>
       </div>
