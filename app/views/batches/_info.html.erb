@@ -1,3 +1,6 @@
+<% group_labels = local_assigns.fetch(:group_labels, GroupLabel.all.order(:name)) %>
+<% batch_group_labels = local_assigns.fetch(:batch_group_labels, batch.group_labels) %>
+
 <div class="border-b bg-gray-50 border-gray-200 py-4 lg:pl-8 w-full lg:shrink-0 lg:border-b-0 border-r xl:pl-6">
   <div id="readUserDrawerAdvanced" class="pr-4 bg-gray-50">
     <div class="flex items-center mb-4 sm:mb-5">
@@ -62,6 +65,11 @@
             <p class="meta-text"><%= batch.people_count %> people</p>
           </div>
         <% end %>
+
+        <div id="batch_group_labels" data-controller="batch">
+          <%= render partial: "batches/group_labels",
+                     locals: { batch: batch, group_labels: group_labels, batch_group_labels: batch_group_labels } %>
+        </div>
       </div>
     </div>
 

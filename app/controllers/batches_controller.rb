@@ -20,6 +20,8 @@ class BatchesController < BaseController
     authorize :batch
     @batch = Batch.find(params[:id])
     @bucket_names = Batch.bucket_names_for(current_user.account)
+    @group_labels = GroupLabel.all.order(:name)
+    @batch_group_labels = @batch.group_labels
 
     @contacts = @batch.contacts.order(first_name: :asc)
     contact_events = Event.where(eventable_type: Contact.polymorphic_name, eventable_id: @contacts.select(:id))

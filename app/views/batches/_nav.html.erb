@@ -3,10 +3,21 @@
     <div class="flex items-center">
       <ul class="flex flex-row mt-0 w-full overflow-x-auto text-sm font-medium">
         <li class="nav-tab-item">
-          <a href="<%= batch_path(@batch) %>" class="<%= current_page?(batch_path(@batch)) ? "nav-tab-selected" : "nav-tab-unselected" %>"> Timeline </a>
+          <a
+            href="<%= batch_path(@batch) %>"
+            class="<%= current_page?(batch_path(@batch)) ? "nav-tab-selected" : "nav-tab-unselected" %>"
+          >
+            Timeline
+          </a>
         </li>
+
         <li class="nav-tab-item">
-          <a href="<%= batch_notes_path(@batch) %>" class="<%= current_page?(batch_notes_path(@batch)) ? "nav-tab-selected" : "nav-tab-unselected" %>"> Notes </a>
+          <a
+            href="<%= batch_notes_path(@batch) %>"
+            class="<%= current_page?(batch_notes_path(@batch)) ? "nav-tab-selected" : "nav-tab-unselected" %>"
+          >
+            Notes
+          </a>
         </li>
       </ul>
     </div>

@@ -66,6 +66,7 @@ Rails.application.routes.draw do
     delete '/remove/:id', to: 'batches#remove', as: 'removecontact'
     patch '/update/bucket', to: 'batches#update_bucket', as: 'update_bucket'
     resources :notes, module: 'batch', except: %i[show new]
+    resources :group_labels, module: 'batch', controller: 'batch_group_labels', only: %i[create destroy]
   end
   namespace :account do
     resources :relations, except: %i[new show]

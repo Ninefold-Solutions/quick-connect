@@ -1,0 +1,82 @@
+<div class="mt-4">
+  <div class="flex items-center justify-between">
+    <h5 class="text-sm font-semibold text-gray-900">Group Labels</h5>
+
+    <% if policy(batch).edit? %>
+      <div class="relative" data-controller="dropdown">
+        <button
+          id="add"
+          data-action="click->dropdown#toggle"
+          type="button"
+          class="
+            inline-flex items-center p-1 ml-1 text-white bg-indigo-600 border border-transparent rounded-full shadow-sm
+            hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500
+          "
+        >
+          <%= ui_icon(:plus, classes: "w-3 h-3") %>
+        </button>
+
+        <div
+          data-dropdown-target="menu"
+          id="group-labels-menu"
+          class="hidden absolute right-0 z-10 w-56 mt-2 origin-top-right bg-white rounded shadow-lg focus:outline-none"
+          role="menu"
+          aria-orientation="vertical"
+          tabindex="-1"
+        >
+          <% available_labels = group_labels - batch_group_labels %>
+
+          <% if available_labels.empty? %>
+            <div class="py-1">
+              <a
+                data-action="click->dropdown#close"
+                href="<%= account_group_labels_path %>"
+                role="menuitem"
+                class="block px-4 py-2 text-sm text-indigo-700 hover:bg-gray-50 hover:underline"
+              >
+                Add Group Labels
+              </a>
+            </div>
+          <% else %>
+            <div class="py-1" id="group_labels">
+              <% available_labels.each do |label| %>
+                <button
+                  type="button"
+                  data-action="click->dropdown#close batch#add_label"
+                  data-batch-id="<%= batch.id %>"
+                  data-id="<%= label.id %>"
+                  class="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
+                  role="menuitem"
+                >
+                  <%= label.name.upcase_first %>
+                </button>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="flex flex-wrap mt-2">
+    <% batch_group_labels.uniq.each do |label| %>
+      <% badge_classes = "inline-flex items-center gap-0.5 rounded-sm px-1.5 py-0.5 text-xs border font-medium mr-2 mb-2 border-#{label.color}-200 bg-#{label.color}-100 text-#{label.color}-800" %>
+      <% remove_button_classes = "ml-0.5 cursor-pointer flex-shrink-0 h-4 w-4 rounded-full inline-flex items-center justify-center leading-none text-#{label.color}-400 hover:bg-#{label.color}-200 hover:text-#{label.color}-400 focus:outline-none focus:bg-#{label.color}-400 focus:text-white" %>
+
+      <span id="<%= dom_id(label) %>" class="<%= badge_classes %>">
+        <span class="leading-none"><%= label.name.upcase_first %></span>
+
+        <button
+          id="remove"
+          data-action="batch#remove_label"
+          data-batch-id="<%= batch.id %>"
+          data-id="<%= label.id %>"
+          type="button"
+          class="<%= remove_button_classes %>"
+        >
+          <%= ui_icon(:x_mark, classes: "w-3 h-3 leading-none") %>
+        </button>
+      </span>
+    <% end %>
+  </div>
+</div>

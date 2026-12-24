@@ -1,7 +1,8 @@
 <div class="sidebar-stack-fill">
   <div class="sidebar-content-shell">
     <div class="sidebar-shell">
-      <%= render partial: "batches/info", locals: { batch: @batch } %>
+      <%= render partial: "batches/info",
+                 locals: { batch: @batch, group_labels: @group_labels, batch_group_labels: @batch_group_labels } %>
     </div>
 
     <div class="flex-1">
@@ -29,7 +30,7 @@
       <%= render "batches/search", batch: @batch %>
 
       <% if @contacts.any? %>
-        <ul class="">
+        <ul>
           <% @contacts.each do |contact| %>
             <li>
               <a

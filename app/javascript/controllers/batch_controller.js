@@ -3,6 +3,31 @@ import { FetchRequest } from "request"
 import { accountPathPrefix } from "utils/account_path"
 
 export default class extends Controller {
+    async add_label(event) {
+        event.preventDefault()
+        const batchId = event.currentTarget.dataset.batchId
+        const labelId = event.currentTarget.dataset.id
+
+        const request = new FetchRequest("POST", `${accountPathPrefix()}/groups/${batchId}/group_labels`, {
+            body: JSON.stringify({ id: labelId }),
+            responseKind: "turbo-stream",
+        })
+
+        await request.perform()
+    }
+
+    async remove_label(event) {
+        event.preventDefault()
+        const batchId = event.currentTarget.dataset.batchId
+        const labelId = event.currentTarget.dataset.id
+
+        const request = new FetchRequest("DELETE", `${accountPathPrefix()}/groups/${batchId}/group_labels/${labelId}`, {
+            responseKind: "turbo-stream",
+        })
+
+        await request.perform()
+    }
+
     async update_bucket({ params }) {
         return this.patchBatch(params.batch, "update/bucket", { bucket: params.bucket })
     }
