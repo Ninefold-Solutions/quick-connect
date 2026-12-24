@@ -1,7 +1,6 @@
 <div id="<%= dom_id(batch) %>" data-controller="batch dropdown">
   <% bucket_trigger_id = "bucket_edit_button_#{batch.id}" %>
   <% bucket_menu_id = "bucket_menu_#{batch.id}" %>
-  <% bucket_tooltip_id = "tooltip-bucket-#{batch.id}" %>
 
   <div class="flex items-center">
     <dt class="heading-sm-strong">Bucket</dt>
@@ -51,6 +50,6 @@
   </div>
 
   <dd class="mb-4 sm:mb-5">
-    <span class="badge-primary-soft hover:underline cursor-pointer"><a href=""><%= @bucket_names[@batch.bucket].humanize %></a></span>
+    <span class="badge-primary-soft"><%= @bucket_names[@batch.bucket].humanize %></span>
   </dd>
 </div>

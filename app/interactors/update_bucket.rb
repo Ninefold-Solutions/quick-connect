@@ -8,7 +8,7 @@ class UpdateBucket < ApplicationService
 
   def call
     update_bucket
-    # add_event
+    add_event
 
     batch
   end

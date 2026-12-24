@@ -1,6 +1,6 @@
 class Event < ApplicationRecord
   ACTIONS = %w[created task unarchived event noted called archived relation commented
-               conversation debt deleted gifted document contact_activity contact_event reminder about added_user deactivated activated batch reminder about removed group track untrack imported touched collection deleted_collection].freeze
+               conversation debt deleted gifted document contact_activity contact_event reminder about added_user deactivated activated batch reminder about removed group track untrack imported touched collection deleted_collection update_bucket].freeze
   acts_as_tenant :account
   belongs_to :user, optional: true
   belongs_to :trackable, polymorphic: true, optional: true
