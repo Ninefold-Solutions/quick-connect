@@ -1,15 +1,15 @@
-<div class="mt-4">
-  <div class="flex items-center justify-between">
-    <h5 class="text-sm font-semibold text-gray-900">Group Labels</h5>
+<div class="mt-4 w-full">
+  <div class="inline-flex items-center whitespace-nowrap">
+    <h5 class="shrink-0 text-sm font-semibold text-gray-900">Group Labels</h5>
 
     <% if policy(batch).edit? %>
-      <div class="relative" data-controller="dropdown">
+      <div class="relative shrink-0" data-controller="dropdown">
         <button
           id="add"
           data-action="click->dropdown#toggle"
           type="button"
           class="
-            inline-flex items-center p-1 ml-1 text-white bg-indigo-600 border border-transparent rounded-full shadow-sm
+            inline-flex items-center p-1 ml-2 text-white bg-indigo-600 border border-transparent rounded-full shadow-sm
             hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500
           "
         >
@@ -58,9 +58,9 @@
     <% end %>
   </div>
 
-  <div class="flex flex-wrap mt-2">
+  <div class="flex flex-wrap gap-2 mt-2">
     <% batch_group_labels.uniq.each do |label| %>
-      <% badge_classes = "inline-flex items-center gap-0.5 rounded-sm px-1.5 py-0.5 text-xs border font-medium mr-2 mb-2 border-#{label.color}-200 bg-#{label.color}-100 text-#{label.color}-800" %>
+      <% badge_classes = "inline-flex items-center gap-0.5 rounded-sm px-1.5 py-0.5 text-xs border font-medium border-#{label.color}-200 bg-#{label.color}-100 text-#{label.color}-800" %>
       <% remove_button_classes = "ml-0.5 cursor-pointer flex-shrink-0 h-4 w-4 rounded-full inline-flex items-center justify-center leading-none text-#{label.color}-400 hover:bg-#{label.color}-200 hover:text-#{label.color}-400 focus:outline-none focus:bg-#{label.color}-400 focus:text-white" %>
 
       <span id="<%= dom_id(label) %>" class="<%= badge_classes %>">
