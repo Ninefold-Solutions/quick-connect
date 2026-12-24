@@ -35,10 +35,10 @@ class SearchController < BaseController
     authorize :search
     keywords = search_keywords(params[:q])
     @batch = Batch.find(params[:batch_id])
-    @added = @batch.contacts
 
-    @contacts = search_contacts_by_name(Contact.available, keywords)
-      .order(:first_name).limit(5).uniq - @added
+    available_contacts = Contact.available.where.not(id: @batch.contacts.select(:id))
+    @contacts = search_contacts_by_name(available_contacts, keywords)
+      .order(:first_name).limit(5).uniq
 
     render layout: false
   end

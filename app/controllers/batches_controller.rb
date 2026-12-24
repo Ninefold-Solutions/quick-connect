@@ -84,7 +84,7 @@ class BatchesController < BaseController
     @batch = Batch.find(params[:batch_id])
     @contact = Contact.find(params[:id])
     AddContactToGroup.call(@batch, current_user, @contact).result
-    redirect_to batches_path(batch_id: @batch.id, contact_id: @contact.id), notice: 'Contact was successfully added.'
+    redirect_to batch_path(@batch), notice: 'Contact was successfully added.'
   end
 
   def remove
