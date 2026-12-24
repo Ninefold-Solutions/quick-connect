@@ -61,6 +61,7 @@ class BatchesTest < ApplicationSystemTestCase
     fill_in "batch_name", with: "Bad"
     click_on "Save Changes"
     assert text "Group was updated successfully."
+    assert_selector "h1", text: "Bad"
   end
 
   test "can not edit a batch with existing name" do

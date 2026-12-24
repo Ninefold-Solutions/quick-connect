@@ -59,8 +59,8 @@ class BatchesController < BaseController
     respond_to do |format|
       if @batch.update(batch_params)
         Event.where(trackable: @batch).touch_all
-        format.turbo_stream { redirect_to batches_path(batch_id: @batch.id), notice: 'Group was updated successfully.' }
-        format.html { redirect_to batches_path(batch_id: @batch.id), notice: 'Group was updated successfully.' }
+        format.turbo_stream { redirect_to batch_path(@batch), notice: 'Group was updated successfully.' }
+        format.html { redirect_to batch_path(@batch), notice: 'Group was updated successfully.' }
       else
         format.turbo_stream { redirect_to edit_batch_path(@batch), alert: 'Group was not updated successfully.' }
         format.html { render :edit, status: :unprocessable_entity }
