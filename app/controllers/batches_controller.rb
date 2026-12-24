@@ -73,6 +73,12 @@ class BatchesController < BaseController
     @batch = Batch.find(params[:batch_id])
   end
 
+  def archived
+    authorize :batch, :index?
+    @pagy, @batches = pagy_nil_safe(params, Batch.archived_by_date(current_user.account_id), items: LIMIT)
+    render_partial("batches/archived_batch", collection: @batches, cached: true, as: :batch) if stale?(@batches)
+  end
+
   def add
     authorize :batch
     @batch = Batch.find(params[:batch_id])

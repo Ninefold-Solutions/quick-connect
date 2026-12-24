@@ -36,6 +36,15 @@ class BatchesTest < ApplicationSystemTestCase
     end
   end
 
+  test "can show archived groups" do
+    @batch.update!(bucket: :archive)
+
+    visit archived_batches_url(script_name: "/#{@account.id}")
+
+    assert_selector "h1", text: "Archived Groups"
+    assert_selector "#batches", text: @batch.name
+  end
+
   test "can create a new batch" do
     visit page_url
     click_on "New Group"

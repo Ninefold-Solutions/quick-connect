@@ -22,7 +22,7 @@ class BatchTest < ActiveSupport::TestCase
       assert_equal ["Reading"], batches.map(&:name)
       assert_equal ["https://example.com"], batches.map(&:website)
       assert_equal [@account], batches.map(&:account)
-      assert_equal ["archive"], batches.map(&:bucket)
+      assert_equal ["bucket_1"], batches.map(&:bucket)
     end
   end
 
@@ -47,5 +47,26 @@ class BatchTest < ActiveSupport::TestCase
 
     assert_equal 1, Batch.save_all(batches)
     assert_equal 1, Batch.where(name: "Imported One").count
+  end
+
+  test "archived_at uses the latest bucket update event" do
+    batch = Batch.create!(name: "Reading")
+    Event.create!(user: @user, eventable: batch, trackable: batch, action: "update_bucket",
+                  action_for_context: "Archive", account: @account)
+
+    assert_equal Event.where(eventable: batch, action: "update_bucket").last.created_at,
+                 batch.archived_at
+  end
+
+  test "archived_by_date puts the latest archived batch first" do
+    older = Batch.create!(name: "Older")
+    newer = Batch.create!(name: "Newer")
+    Event.create!(user: @user, eventable: older, trackable: older, action: "update_bucket",
+                  action_for_context: "Archive", account: @account, created_at: 2.days.ago)
+    Event.create!(user: @user, eventable: newer, trackable: newer, action: "update_bucket",
+                  action_for_context: "Archive", account: @account, created_at: 1.day.ago)
+
+    names = Batch.archived_by_date(@account.id).where(name: ["Newer", "Older"]).pluck(:name)
+    assert_equal ["Newer", "Older"], names
   end
 end

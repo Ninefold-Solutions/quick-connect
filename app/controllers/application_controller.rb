@@ -42,11 +42,12 @@ class ApplicationController < ActionController::Base
     ENV["LATEST_GITHUB_COMMIT"] if Rails.env == "production" or Rails.env == "staging"
   end
 
-  def render_partial(partial, collection:, cached: true)
+  def render_partial(partial, collection:, cached: true, as: nil)
     respond_to do |format|
       format.html
       format.json {
-        render json: { entries: render_to_string(partial: partial, formats: [:html], collection: collection, cached: cached),
+        render json: { entries: render_to_string(partial: partial, formats: [:html], collection: collection,
+                                                   cached: cached, as: as),
                        pagination: render_to_string(partial: "shared/paginator", formats: [:html], locals: { pagy: @pagy }) }
       }
     end

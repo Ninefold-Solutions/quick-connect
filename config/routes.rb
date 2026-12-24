@@ -86,6 +86,7 @@ Rails.application.routes.draw do
   end
   scope 'archive' do
     get '/contacts', to: 'contacts#archived', as: 'archived_contacts'
+    get '/groups', to: 'batches#archived', as: 'archived_batches'
     get '/contact/:id', to: 'contacts#archive_contact', as: 'archive_contact'
     get '/contact/:id/restore', to: 'contacts#unarchive_contact', as: 'unarchive_contact'
   end

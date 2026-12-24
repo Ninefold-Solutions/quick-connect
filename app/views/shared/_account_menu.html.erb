@@ -34,6 +34,15 @@
       <span class="truncate"> Archived Contacts </span>
     </a>
 
+    <a
+      href="<%= archived_batches_path %>"
+      class="<%= current_page?(archived_batches_path) ? "selected" : "unselected" %>"
+    >
+      <%= ui_icon(:box_archive, classes: "svg-icon") %>
+
+      <span class="truncate"> Archived Groups </span>
+    </a>
+
     <a href="<%= account_fields_path %>" class="<%= current_page?(account_fields_path) ? "selected" : "unselected" %>">
       <!-- Heroicon name: outline/user-circle -->
       <%= ui_icon(:circle_info, classes: "svg-icon") %>

@@ -85,4 +85,19 @@ class Batch < ApplicationRecord
   def self.save_all(batches)
     batches.count(&:save)
   end
+
+  def self.archived_by_date(account_id)
+    latest_archive_events = Event.unscoped
+      .where(account_id: account_id, action: "update_bucket", eventable_type: "Batch")
+      .select(:eventable_id, "MAX(created_at) AS archived_at")
+      .group(:eventable_id)
+
+    where(bucket: :archive)
+      .joins("LEFT JOIN (#{latest_archive_events.to_sql}) archived_batches ON archived_batches.eventable_id = batches.id")
+      .order(Arel.sql("COALESCE(archived_batches.archived_at, batches.updated_at) DESC"))
+  end
+
+  def archived_at
+    Event.where(eventable: self, action: "update_bucket").order(created_at: :desc).first&.created_at || updated_at
+  end
 end
