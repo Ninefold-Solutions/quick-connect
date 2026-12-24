@@ -17,8 +17,10 @@
                 <%= event.user.decorate.display_name %>
               <% end %>
               <%= event.action_for_context %>
-              <% if event.eventable.is_a?(Batch) %>
-                this group.
+              <% if event.eventable.is_a?(Batch) && !event.eventable.nil? %>
+                 group <a href="<%= batch_path(event.eventable) %>" class="link-strong-underline">
+                  <%= event.eventable.name.upcase_first %>
+                </a>
               <% elsif event.trackable.nil? %>
                 which does not exist anymore.
               <% else %>
