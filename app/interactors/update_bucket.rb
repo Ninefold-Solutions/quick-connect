@@ -20,7 +20,8 @@ class UpdateBucket < ApplicationService
   end
 
   def add_event
-    Event.new(eventable: @batch, action: 'update_bucket', action_for_context: @batch.bucket.humanize,
+    bucket_names = Batch.bucket_names_for(actor.account)
+    Event.new(eventable: @batch, action: 'update_bucket', action_for_context: bucket_names[@batch.bucket].humanize,
               trackable: @batch, user: @actor).save
   end
 
